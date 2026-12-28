@@ -1,0 +1,53 @@
+name: Publish to MCP Registry
+
+# Run by hand. The npm version in server.json must be on npm first.
+on:
+  workflow_dispatch:
+    inputs:
+      entry:
+        description: Which entry to publish
+        required: true
+        type: choice
+        options:
+          - registry/sosial.server.json
+          - server.json
+
+permissions:
+  contents: read
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    permissions:
+      id-token: write # signs in to the registry as this GitHub account
+      contents: read
+    env:
+      MCP_PUBLISHER_VERSION: v1.8.1
+      ENTRY: ${{ inputs.entry }}
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v5
+        with:
+          node-version: 22
+      - run: npm test
+      - uses: sigstore/cosign-installer@6f9f17788090df1f26f669e9d70d6ae9567deba6 # v4.1.2
+      - name: Download and verify mcp-publisher
+        run: |
+          set -euo pipefail
+          archive="mcp-publisher_linux_amd64.tar.gz"
+          base_url="https://github.com/modelcontextprotocol/registry/releases/download/${MCP_PUBLISHER_VERSION}"
+          mkdir "$RUNNER_TEMP/mcp" && cd "$RUNNER_TEMP/mcp"
+          curl --fail --location --silent --show-error --output "$archive" "$base_url/$archive"
+          curl --fail --location --silent --show-error --output "$archive.sigstore.json" "$base_url/$archive.sigstore.json"
+          cosign verify-blob \
+            --bundle "$archive.sigstore.json" \
+            --certificate-identity "https://github.com/modelcontextprotocol/registry/.github/workflows/release.yml@refs/tags/${MCP_PUBLISHER_VERSION}" \
+            --certificate-oidc-issuer "https://token.actions.githubusercontent.com" \
+            "$archive"
+          tar xzf "$archive" mcp-publisher
+      - name: Publish
+        run: |
+          cp "$ENTRY" "$RUNNER_TEMP/mcp/server.json"
+          cd "$RUNNER_TEMP/mcp"
+          ./mcp-publisher login github-oidc
+          ./mcp-publisher publish
