@@ -39,7 +39,12 @@ jobs:
         run: |
           set -euo pipefail
           version="$(node -p "require('./package.json').version")"
-          printf '%s' "$DOCKERHUB_TOKEN" | docker login -u "${IMAGE%%/*}" --password-stdin
+          token="$(printf '%s' "$DOCKERHUB_TOKEN" | tr -d '[:space:]')"
+          case "$token" in
+            dckr_*) ;;
+            *) echo "::error::DOCKERHUB_TOKEN is not a Docker access token. It should start with dckr_pat_."; exit 1 ;;
+          esac
+          printf '%s' "$token" | docker login -u "${IMAGE%%/*}" --password-stdin
           docker buildx create --use
           # Only files are copied, so arm64 needs no emulator.
           docker buildx build --platform linux/amd64,linux/arm64 \
