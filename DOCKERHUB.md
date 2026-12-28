@@ -15,7 +15,7 @@ You need an API key from the [console](https://api.sosial.app/console). Add this
   "mcpServers": {
     "sosial": {
       "command": "docker",
-      "args": ["run", "-i", "--rm", "-e", "SOSIAL_API_KEY", "sosialapp/sosial"],
+      "args": ["run", "-i", "--rm", "-e", "SOSIAL_API_KEY", "sosial/mcp"],
       "env": { "SOSIAL_API_KEY": "sos_payg_..." }
     }
   }
@@ -29,9 +29,9 @@ It has 21 tools: read and connect accounts, check, create, schedule and delete p
 Add a command after the image name. Set `SOSIAL_API_KEY` in your shell first.
 
 ```bash
-docker run --rm -e SOSIAL_API_KEY sosialapp/sosial accounts
-docker run --rm -e SOSIAL_API_KEY sosialapp/sosial post "Hello from Docker" --to linkedin
-docker run --rm sosialapp/sosial --help
+docker run --rm -e SOSIAL_API_KEY sosial/mcp accounts
+docker run --rm -e SOSIAL_API_KEY sosial/mcp post "Hello from Docker" --to linkedin
+docker run --rm sosial/mcp --help
 ```
 
 A post is saved as a draft until you add `--now` or `--at`. To post a file from your computer, mount its folder: `-v "$PWD:/media"`, then `--media /media/photo.jpg`.
@@ -53,4 +53,4 @@ Both run on `linux/amd64` and `linux/arm64`.
 - [Sosial](https://sosial.app): the social media manager
 - [Sosial API](https://api.sosial.app): the API for developers
 - [API docs](https://api.sosial.app/docs#cli) and [changelog](https://api.sosial.app/changelog)
-- [Source code](https://github.com/sosialapp/sosial-cli), under AGPL-3.0
+- [Source code](https://github.com/sosial/mcp-cli), under AGPL-3.0
