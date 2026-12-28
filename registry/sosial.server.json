@@ -1,0 +1,11 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+  "name": "io.github.sosialapp/sosial",
+  "title": "Sosial",
+  "description": "Social media manager: write, schedule and publish posts, answer comments and DMs, read analytics.",
+  "version": "1.0.0",
+  "websiteUrl": "https://sosial.app",
+  "remotes": [
+    { "type": "streamable-http", "url": "https://sosial.app/api/mcp" }
+  ]
+}

@@ -1,0 +1,48 @@
+{
+  "name": "sosial",
+  "version": "0.1.0",
+  "description": "Command line tool and MCP server for the Sosial API. Post and schedule to Instagram, TikTok, Facebook, LinkedIn, X, YouTube, Threads, Pinterest, Telegram and Discord.",
+  "keywords": [
+    "social-media",
+    "social-media-api",
+    "scheduler",
+    "cli",
+    "mcp",
+    "mcp-server",
+    "instagram",
+    "tiktok",
+    "facebook",
+    "linkedin",
+    "twitter",
+    "youtube",
+    "threads",
+    "pinterest",
+    "telegram",
+    "discord"
+  ],
+  "homepage": "https://api.sosial.app",
+  "bugs": {
+    "url": "https://github.com/sosialapp/sosial-cli/issues"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/sosialapp/sosial-cli.git"
+  },
+  "license": "AGPL-3.0-only",
+  "author": "Sosial <support@sosial.app> (https://sosial.app)",
+  "type": "module",
+  "bin": {
+    "sosial": "bin/sosial.js"
+  },
+  "files": [
+    "bin",
+    "src"
+  ],
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "test": "node --test"
+  },
+  "mcpName": "io.github.sosialapp/sosial-cli"
+}

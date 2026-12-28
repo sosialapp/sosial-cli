@@ -1,0 +1,31 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+  "name": "io.github.sosialapp/sosial-cli",
+  "title": "Sosial API",
+  "description": "Post, schedule and answer comments and DMs on ten social networks. Pay as you go.",
+  "version": "0.1.0",
+  "websiteUrl": "https://api.sosial.app",
+  "repository": {
+    "url": "https://github.com/sosialapp/sosial-cli",
+    "source": "github"
+  },
+  "packages": [
+    {
+      "registryType": "npm",
+      "registryBaseUrl": "https://registry.npmjs.org",
+      "identifier": "sosial",
+      "version": "0.1.0",
+      "runtimeHint": "npx",
+      "transport": { "type": "stdio" },
+      "packageArguments": [{ "type": "positional", "value": "mcp" }],
+      "environmentVariables": [
+        {
+          "name": "SOSIAL_API_KEY",
+          "description": "API key from https://api.sosial.app/console. It starts with sos_payg_.",
+          "isRequired": true,
+          "isSecret": true
+        }
+      ]
+    }
+  ]
+}
