@@ -53,4 +53,4 @@ Both run on `linux/amd64` and `linux/arm64`.
 - [Sosial](https://sosial.app): the social media manager
 - [Sosial API](https://api.sosial.app): the API for developers
 - [API docs](https://api.sosial.app/docs#cli) and [changelog](https://api.sosial.app/changelog)
-- [Source code](https://github.com/sosial/mcp-cli), under AGPL-3.0
+- [Source code](https://github.com/sosialapp/sosial-cli), under AGPL-3.0
